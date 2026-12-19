@@ -1,0 +1,22 @@
+services:
+
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+  python:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
+    driver: local
